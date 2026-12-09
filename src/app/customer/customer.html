@@ -1,0 +1,205 @@
+<h1>Customers</h1>
+<p class="page-intro">Meet the customers shipping with Us.</p>
+<div class="list-tools">
+  <div class="view-controls" role="group" aria-label="Customer views">
+    <button mat-button [class.selected]="!editor() && view() === 'card'" [disabled]="deleting()"
+      [attr.aria-pressed]="!editor() && view() === 'card'"
+      (click)="selectView('card')"><span aria-hidden="true">&#9638;</span> Card View</button>
+    <button mat-button [class.selected]="!editor() && view() === 'list'" [disabled]="deleting()"
+      [attr.aria-pressed]="!editor() && view() === 'list'"
+      (click)="selectView('list')"><span aria-hidden="true">&#9776;</span> List View</button>
+    <button mat-button [class.selected]="!editor() && view() === 'map'" [disabled]="deleting()"
+      [attr.aria-pressed]="!editor() && view() === 'map'"
+      (click)="selectView('map')"><span aria-hidden="true">&#9673;</span> Map View</button>
+    <button mat-button [class.selected]="!!editor() && editor()?.customer === null"
+      [disabled]="store.loading() || !!store.error() || checkingAccess() || deleting()"
+      [attr.aria-expanded]="!!editor() && editor()?.customer === null" aria-controls="customer-editor"
+      (click)="toggleNewCustomer()"><span aria-hidden="true">+</span> New Customer</button>
+  </div>
+  @if (!editor()) {
+    <mat-form-field appearance="outline">
+      <mat-label>Filter customers</mat-label>
+      <input matInput #search [value]="filter()" (input)="applyFilter(search.value)" />
+    </mat-form-field>
+  }
+</div>
+@if (message()) {
+  <p role="status">{{ message() }}</p>
+}
+@if (actionError()) {
+  <p role="alert">{{ actionError() }}</p>
+}
+@if (pendingDelete(); as customer) {
+  <mat-card #deleteConfirmation class="delete-confirmation" appearance="outlined"
+    role="region" aria-labelledby="delete-heading" tabindex="-1">
+    <mat-card-content>
+      <h2 id="delete-heading">Delete customer?</h2>
+      <p>Delete {{ customer.firstName }} {{ customer.lastName }} and their orders? This cannot be undone.</p>
+      <button mat-flat-button type="button" [disabled]="deleting()" (click)="deleteCustomer()">
+        {{ deleting() ? 'Deleting...' : 'Delete customer' }}
+      </button>
+      <button mat-button type="button" [disabled]="deleting()" (click)="pendingDelete.set(null)">Cancel</button>
+    </mat-card-content>
+  </mat-card>
+}
+@if (editor(); as formEditor) {
+  <div id="customer-editor">
+    <app-new-customer [customer]="formEditor.customer" (saved)="customerSaved($event)" (cancelled)="editor.set(null)" />
+  </div>
+} @else if (store.loading()) {
+  <p role="status">Loading customers...</p>
+} @else if (store.error()) {
+  <p role="alert">{{ store.error() }}</p>
+  <button mat-stroked-button (click)="store.reload()">Retry</button>
+} @else {
+@let filteredCustomers = store.customers() | customerFilter:filter();
+@let customers = filteredCustomers | slice:pageStart():pageEnd();
+@switch (view()) {
+@case ('card') {
+  <div class="customer-cards">
+    @for (customer of customers; track customer.id) {
+      <mat-card class="customer-card" appearance="outlined">
+        <div class="card-heading">
+          <h2>{{ customer.firstName }} {{ customer.lastName }}</h2>
+          <div class="card-actions">
+          <button mat-icon-button type="button" class="edit-customer"
+            [disabled]="checkingAccess() || deleting()"
+            [attr.aria-label]="'Edit ' + customer.firstName + ' ' + customer.lastName"
+            [title]="'Edit ' + customer.firstName + ' ' + customer.lastName"
+            (click)="editCustomer(customer)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 4h9v2H6v12h12v-7h2v9H4V4Zm15-2 3 3-10 10-4 1 1-4L19 2Zm0 3-8 8-.3 1.3L12 14l8-8-1-1Z" fill="currentColor" />
+            </svg>
+          </button>
+          <button mat-icon-button type="button" class="delete-customer"
+            [disabled]="checkingAccess() || deleting()"
+            [attr.aria-label]="'Delete ' + customer.firstName + ' ' + customer.lastName"
+            [title]="'Delete ' + customer.firstName + ' ' + customer.lastName"
+            (click)="requestDelete(customer)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M7 7h10v13H7V7Zm-2-4h5V1h4v2h5v2H5V3Zm4 6v9h2V9H9Zm4 0v9h2V9h-2Z" fill="currentColor" />
+            </svg>
+          </button>
+          </div>
+        </div>
+        <mat-card-content>
+          <span class="avatar" aria-hidden="true">{{ customer.firstName[0] }}{{ customer.lastName[0] }}</span>
+          <div>
+            <p>{{ customer.city }},<br />{{ customer.state }}</p>
+            <a routerLink="/orders" [queryParams]="{ customerId: customer.id }"
+              [attr.aria-label]="'View orders for ' + customer.firstName + ' ' + customer.lastName">View Orders</a>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    } @empty {
+      <p>No customers match your filter.</p>
+    }
+  </div>
+}
+@case ('list') {
+<div class="table-container" role="region" aria-label="Customer list" tabindex="0">
+  <table mat-table [dataSource]="customers">
+    <ng-container matColumnDef="avatar">
+      <th mat-header-cell *matHeaderCellDef scope="col"><span class="visually-hidden">Avatar</span></th>
+      <td mat-cell *matCellDef="let customer">
+        <span class="avatar" aria-hidden="true">{{ customer.firstName[0] }}{{ customer.lastName[0] }}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="firstName">
+      <th mat-header-cell *matHeaderCellDef scope="col">First Name</th>
+      <td mat-cell *matCellDef="let customer">{{ customer.firstName }}</td>
+    </ng-container>
+    <ng-container matColumnDef="lastName">
+      <th mat-header-cell *matHeaderCellDef scope="col">Last Name</th>
+      <td mat-cell *matCellDef="let customer">{{ customer.lastName }}</td>
+    </ng-container>
+    <ng-container matColumnDef="address">
+      <th mat-header-cell *matHeaderCellDef scope="col">Address</th>
+      <td mat-cell *matCellDef="let customer">{{ customer.address }}</td>
+    </ng-container>
+    <ng-container matColumnDef="city">
+      <th mat-header-cell *matHeaderCellDef scope="col">City</th>
+      <td mat-cell *matCellDef="let customer">{{ customer.city }}</td>
+    </ng-container>
+    <ng-container matColumnDef="state">
+      <th mat-header-cell *matHeaderCellDef scope="col">State</th>
+      <td mat-cell *matCellDef="let customer">{{ customer.state }}</td>
+    </ng-container>
+    <ng-container matColumnDef="total">
+      <th mat-header-cell *matHeaderCellDef scope="col">Order Total</th>
+      <td mat-cell *matCellDef="let customer">{{ orderTotalInCents(customer) / 100 | currency:'INR' }}</td>
+    </ng-container>
+    <ng-container matColumnDef="view">
+      <th mat-header-cell *matHeaderCellDef scope="col">View</th>
+      <td mat-cell *matCellDef="let customer">
+        <a mat-button routerLink="/orders" [queryParams]="{ customerId: customer.id }"
+          [attr.aria-label]="'View orders for ' + customer.firstName + ' ' + customer.lastName">
+          View Orders
+        </a>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef scope="col">Action</th>
+      <td mat-cell *matCellDef="let customer">
+        <button mat-button class="edit-action" type="button" [disabled]="checkingAccess() || deleting()"
+          [attr.aria-label]="'Edit ' + customer.firstName + ' ' + customer.lastName"
+          (click)="editCustomer(customer)">Edit</button>
+        <button mat-button class="delete-action" type="button" [disabled]="checkingAccess() || deleting()"
+          [attr.aria-label]="'Delete ' + customer.firstName + ' ' + customer.lastName"
+          (click)="requestDelete(customer)">Delete</button>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    <tr *matNoDataRow>
+      <td class="empty-message" [attr.colspan]="columns.length">No customers match your filter.</td>
+    </tr>
+  </table>
+</div>
+}
+@case ('map') {
+  <section aria-label="Offline customer map of India">
+    <p class="demo-note">Offline location preview: approximate map of India. No external map service is used.</p>
+    <svg class="customer-map" viewBox="0 0 620 620" role="group" aria-label="Map of India with customer location markers">
+      <path class="map-land" d="M22 252 36 233 60 227 70 196 110 186 120 144 150 123 160 82 180 61 210 20 250 10 280 41 300 103 340 144 390 165 420 186 424 206 440 216 470 206 500 186 540 165 600 165 580 227 540 247 500 268 480 289 420 299 380 330 360 371 320 392 300 433 280 474 260 536 220 577 200 598 180 577 160 536 120 474 100 412 60 350 40 309Z" />
+      @for (customer of customers; track customer.id; let i = $index) {
+        @if (mapPosition(customer); as position) {
+          <a [routerLink]="['/orders']" [queryParams]="{ customerId: customer.id }"
+            [attr.aria-label]="'View orders for ' + customer.firstName + ' ' + customer.lastName"
+            [attr.transform]="'translate(' + position.x + ',' + position.y + ')'">
+            <title>{{ customer.firstName }} {{ customer.lastName }}: {{ customer.city }}, {{ customer.state }}</title>
+            <circle r="15" />
+            <text text-anchor="middle" dy="5">{{ i + 1 }}</text>
+          </a>
+        }
+      }
+    </svg>
+    <ol class="map-locations">
+      @for (customer of customers; track customer.id) {
+        <li>
+          <a routerLink="/orders" [queryParams]="{ customerId: customer.id }">
+            {{ customer.firstName }} {{ customer.lastName }}
+          </a> &mdash; {{ customer.city }}, {{ customer.state }}
+          <button mat-button class="edit-action" type="button" [disabled]="checkingAccess() || deleting()"
+            [attr.aria-label]="'Edit ' + customer.firstName + ' ' + customer.lastName"
+            (click)="editCustomer(customer)">Edit</button>
+          <button mat-button class="delete-action" type="button" [disabled]="checkingAccess() || deleting()"
+            [attr.aria-label]="'Delete ' + customer.firstName + ' ' + customer.lastName"
+            (click)="requestDelete(customer)">Delete</button>
+          @if (!mapPosition(customer)) {
+            <span> (coordinates outside the India map preview; edit the customer to check them)</span>
+          }
+        </li>
+      } @empty {
+        <li>No customers match your filter.</li>
+      }
+    </ol>
+  </section>
+}
+}
+<mat-paginator [length]="filteredCustomers.length" [pageSize]="pageSize"
+  [pageIndex]="pageIndex()" [hidePageSize]="true" [showFirstLastButtons]="true"
+  (page)="changePage($event.pageIndex)" aria-label="Customer pagination" />
+}
+<p class="demo-note">Sample customers for demonstration purposes.</p>
+ 

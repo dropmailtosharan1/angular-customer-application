@@ -1,0 +1,55 @@
+<h1>
+  <svg class="orders-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M2 5h7l2 2h11v3H6L2 20V5Zm5 7h17l-5 8H3l4-8Z" fill="currentColor" />
+  </svg>
+  Orders
+</h1>
+@if (store.loading()) {
+  <p role="status">Loading orders... </p>
+} @else if (store.error()) {
+  <p role="alert">{{ store.error() }}</p>
+  <button mat-stroked-button (click)="store.reload()">Retry</button>
+} @else {
+<div class="order-groups">
+  @for (customer of customers(); track customer.id) {
+    <section class="customer-orders" [attr.aria-labelledby]="'customer-' + customer.id">
+      <h2 [id]="'customer-' + customer.id">{{ customer.firstName }} {{ customer.lastName }}</h2>
+      @if (customer.orders.length) {
+        <table [attr.aria-label]="'Orders for ' + customer.firstName + ' ' + customer.lastName">
+          <thead class="visually-hidden">
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (order of customer.orders; track order.id) {
+              <tr>
+                <td>{{ order.goods }}</td>
+                <td class="amount">{{ order.amountInCents / 100 | currency:'INR' }}</td>
+              </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row"><span class="visually-hidden">Total</span></th>
+              <td class="amount">{{ orderTotalInCents(customer) / 100 | currency:'INR' }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      } @else {
+        <p class="empty-message">No orders for this customer.</p>
+      }
+    </section>
+  } @empty {
+    <p role="status">Customer not found.</p>
+  }
+</div>
+}
+@if (customerId() !== undefined) {
+  <div class="order-actions">
+    <a mat-stroked-button routerLink="/customers">Back to customers</a>
+    <a mat-button routerLink="/orders">View all orders</a>
+  </div>
+}
+ 

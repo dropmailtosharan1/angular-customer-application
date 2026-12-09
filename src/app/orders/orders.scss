@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+ 
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 36px;
+  font-size: 28px;
+  font-weight: 400;
+}
+ 
+.orders-icon {
+  width: 30px;
+  height: 30px;
+}
+ 
+.order-groups {
+  max-width: 720px;
+}
+ 
+.customer-orders {
+  margin-bottom: 36px;
+}
+ 
+h2 {
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 400;
+}
+ 
+table {
+  border-collapse: collapse;
+  color: #536273;
+}
+ 
+td {
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+}
+ 
+.amount {
+  width: 110px;
+  padding-left: 16px;
+  text-align: right;
+  white-space: nowrap;
+}
+ 
+tfoot {
+  border-top: 2px solid #536273;
+}
+ 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+ 
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+ 
+.empty-message {
+  color: #536273;
+}

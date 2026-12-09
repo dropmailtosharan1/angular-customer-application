@@ -1,0 +1,48 @@
+<mat-card appearance="outlined" role="region" aria-labelledby="new-customer-heading">
+  <mat-card-content>
+  <h2 id="new-customer-heading">{{ customer() ? 'Edit Customer' : 'New Customer' }}</h2>
+  <p>{{ customer() ? 'Update' : 'Enter' }} customer details and map coordinates. The map uses the coordinates you enter; it does not locate the address automatically. Saving updates the server's customer JSON file.</p>
+  <form [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="saving()">
+    <fieldset [disabled]="saving()">
+      <legend class="visually-hidden">Customer details</legend>
+      <div class="fields">
+        @for (field of fields; track field.key) {
+          <mat-form-field appearance="outline">
+            <mat-label>{{ field.label }}</mat-label>
+            <input matInput [formControlName]="field.key" [name]="field.key"
+              [type]="field.key === 'email' ? 'email' : 'text'"
+              [maxlength]="field.max" required />
+            <mat-error>Enter a valid {{ field.label.toLowerCase() }} (max {{ field.max }} characters).</mat-error>
+          </mat-form-field>
+        }
+        <mat-form-field appearance="outline">
+          <mat-label>Latitude</mat-label>
+          <input matInput type="number" name="latitude" formControlName="latitude" min="-90" max="90" step="any" required />
+          <mat-error>Latitude must be between -90 and 90.</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Longitude</mat-label>
+          <input matInput type="number" name="longitude" formControlName="longitude" min="-180" max="180" step="any" required />
+          <mat-error>Longitude must be between -180 and 180.</mat-error>
+        </mat-form-field>
+      </div>
+      @let latitude = form.controls.latitude.value;
+      @let longitude = form.controls.longitude.value;
+      @if (latitude !== null && longitude !== null && form.controls.latitude.valid
+        && form.controls.longitude.valid && !mapPosition({ latitude, longitude })) {
+        <p role="status">These coordinates are outside the India map preview. Check them if this customer should appear on the map.</p>
+      }
+    </fieldset>
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+    <div class="actions">
+      <button mat-flat-button type="submit" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : customer() ? 'Update' : 'Add customer' }}
+      </button>
+      <button mat-button type="button" [disabled]="saving()" (click)="cancelled.emit()">Cancel</button>
+    </div>
+  </form>
+  </mat-card-content>
+</mat-card>
+ 

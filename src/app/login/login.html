@@ -1,0 +1,54 @@
+<div class="login-layout">
+  <aside class="welcome-panel" aria-labelledby="welcome-heading">
+    <span class="welcome-kicker">CUSTOMER MANAGER</span>
+    <h2 id="welcome-heading">Welcome back</h2>
+    <p class="welcome-message">Good to have you here. Sign in and keep every customer connection moving.</p>
+    <ul>
+      <li>Keep customer details organized</li>
+      <li>Stay up to date with orders</li>
+      <li>Manage everything in one place</li>
+    </ul>
+  </aside>
+  <section class="login-form-section" aria-labelledby="login-heading">
+    <h1 id="login-heading">Login</h1>
+    <p class="page-intro">Enter your Customer Manager credentials.</p>
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        @if (auth.authenticated()) {
+          <p>You are signed in and can add, edit, or delete customers.</p>
+          <button mat-flat-button type="button" [disabled]="busy()" (click)="logout()">Sign out</button>
+        } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <mat-form-field appearance="outline">
+            <mat-label>Username</mat-label>
+            <input matInput formControlName="username" autocomplete="username" required />
+            @if (form.controls.username.hasError('required')) {
+              <mat-error>Username is required.</mat-error>
+            } @else if (form.controls.username.hasError('pattern')) {
+              <mat-error>Enter a username containing more than spaces.</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" formControlName="password"
+              autocomplete="current-password" required />
+            @if (form.controls.password.hasError('required')) {
+              <mat-error>Password is required.</mat-error>
+            }
+          </mat-form-field>
+          <button mat-flat-button type="submit" [disabled]="form.invalid || busy()">{{ busy() ? 'Logging in...' : 'Login' }}</button>
+          <p class="demo-note">Demo only. Sign in to access Welcome, Customers, Orders, and About.</p>
+          <p class="demo-note">
+            Test username: <code>{{ demoCredentials.username }}</code><br />
+            Test password: <code>{{ demoCredentials.password }}</code>
+          </p>
+        </form>
+        }
+        @if (message()) {
+          <p role="alert">{{ message() }}</p>
+        }
+      </mat-card-content>
+    </mat-card>
+  </section>
+</div>
+ 

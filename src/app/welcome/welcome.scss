@@ -1,0 +1,27 @@
+.eyebrow {
+  color: #1763a5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+ 
+mat-card {
+  max-width: 740px;
+}
+ 
+mat-card-content {
+  padding: 28px;
+}
+ 
+h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+ 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+ 

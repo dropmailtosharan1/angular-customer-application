@@ -4,26 +4,35 @@ import {
   isMainModule,
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
-import express from 'express';
+import express, { ErrorRequestHandler } from 'express';
 import { join } from 'node:path';
-
+import { createCustomerApi } from './server/customer-api';
+import { createSessionAuth } from './server/session-auth';
+ 
 const browserDistFolder = join(import.meta.dirname, '../browser');
-
+ 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
-
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
-
+ 
+const customersFile = process.env['CUSTOMERS_DATA_FILE'] || join(process.cwd(), 'data', 'customers.json');
+const sessionAuth = createSessionAuth();
+app.use('/api/session', sessionAuth.router);
+app.use('/api/customers', createCustomerApi(customersFile, sessionAuth.requireSession));
+ 
+const apiErrorHandler: ErrorRequestHandler = (error: unknown, _req, res, next) => {
+  if (res.headersSent) {
+    next(error);
+    return;
+  }
+  if (error instanceof SyntaxError && 'body' in error) {
+    res.status(400).json({ message: 'Invalid JSON request.' });
+    return;
+  }
+  console.error('Customer API request failed:', error);
+  res.status(500).json({ message: 'Unable to load customer data. Please try again.' });
+};
+app.use('/api', apiErrorHandler);
+ 
 /**
  * Serve static files from /browser
  */
@@ -34,7 +43,7 @@ app.use(
     redirect: false,
   }),
 );
-
+ 
 /**
  * Handle all other requests by rendering the Angular application.
  */
@@ -46,7 +55,7 @@ app.use((req, res, next) => {
     )
     .catch(next);
 });
-
+ 
 /**
  * Start the server if this module is the main entry point, or it is ran via PM2.
  * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
@@ -57,12 +66,13 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
     if (error) {
       throw error;
     }
-
+ 
     console.log(`Node Express server listening on http://localhost:${port}`);
   });
 }
-
+ 
 /**
  * Request handler used by the Angular CLI (for dev-server and during build) or Firebase Cloud Functions.
  */
 export const reqHandler = createNodeRequestHandler(app);
+ 

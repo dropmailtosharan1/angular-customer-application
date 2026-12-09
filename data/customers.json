@@ -1,0 +1,269 @@
+{
+  "customers": [
+    {
+      "id": "C001",
+      "firstName": "Ted sharv",
+      "lastName": "James",
+      "email": "ted@example.com",
+      "address": "12 Beside Jubilee Hills Road",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "latitude": 17.385,
+      "longitude": 78.4867,
+      "orders": [
+        {
+          "id": "ORD-1001",
+          "customerId": "C001",
+          "goods": "Basketball",
+          "amountInCents": 799,
+          "status": "In transit"
+        },
+        {
+          "id": "ORD-1002",
+          "customerId": "C001",
+          "goods": "Shoes",
+          "amountInCents": 19999,
+          "status": "Delivered"
+        }
+      ]
+    },
+    {
+      "id": "C002",
+      "firstName": "Michelle Tommi",
+      "lastName": "Thompson",
+      "email": "michelle@example.com",
+      "address": "45 Marine Drive",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "latitude": 19.076,
+      "longitude": 72.8777,
+      "orders": [
+        {
+          "id": "ORD-1003",
+          "customerId": "C002",
+          "goods": "Frisbee",
+          "amountInCents": 299,
+          "status": "Processing"
+        },
+        {
+          "id": "ORD-1013",
+          "customerId": "C002",
+          "goods": "Hat",
+          "amountInCents": 599,
+          "status": "Processing"
+        },
+        {
+          "id": "ORD-f85986dd-1101-4d0d-b27d-88343f8c35b8",
+          "customerId": "C002",
+          "goods": "hat",
+          "amountInCents": 2400,
+          "status": "Delivered"
+        }
+      ]
+    },
+    {
+      "id": "C003",
+      "firstName": "Alex",
+      "lastName": "Morgan",
+      "email": "alex@example.com",
+      "address": "28 Indiranagar Main Road",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "latitude": 12.9716,
+      "longitude": 77.5946,
+      "orders": [
+        {
+          "id": "ORD-1004",
+          "customerId": "C003",
+          "goods": "Home goods",
+          "amountInCents": 7500,
+          "status": "Delivered"
+        }
+      ]
+    },
+    {
+      "id": "C004",
+      "firstName": "Priya",
+      "lastName": "Shah",
+      "email": "priya@example.com",
+      "address": "7 Park Street",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "latitude": 22.5726,
+      "longitude": 88.3639,
+      "orders": [
+        {
+          "id": "ORD-1005",
+          "customerId": "C004",
+          "goods": "Textiles",
+          "amountInCents": 12050,
+          "status": "In transit"
+        }
+      ]
+    },
+    {
+      "id": "C005",
+      "firstName": "Sam",
+      "lastName": "Wilson",
+      "email": "sam@example.com",
+      "address": "19 MI Road",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "latitude": 26.9124,
+      "longitude": 75.7873,
+      "orders": [
+        {
+          "id": "ORD-1006",
+          "customerId": "C005",
+          "goods": "Books",
+          "amountInCents": 3250,
+          "status": "Processing"
+        }
+      ]
+    },
+    {
+      "id": "C006",
+      "firstName": "Taylor",
+      "lastName": "Lee",
+      "email": "taylor@example.com",
+      "address": "33 Anna Salai",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "latitude": 13.0827,
+      "longitude": 80.2707,
+      "orders": [
+        {
+          "id": "ORD-1007",
+          "customerId": "C006",
+          "goods": "Kitchenware",
+          "amountInCents": 6499,
+          "status": "Delivered"
+        }
+      ]
+    },
+    {
+      "id": "C007",
+      "firstName": "Jordan",
+      "lastName": "Brown",
+      "email": "jordan@example.com",
+      "address": "21 Connaught Place",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "orders": [
+        {
+          "id": "ORD-1008",
+          "customerId": "C007",
+          "goods": "Clothing",
+          "amountInCents": 4500,
+          "status": "In transit"
+        }
+      ]
+    },
+    {
+      "id": "C008",
+      "firstName": "Casey",
+      "lastName": "Davis",
+      "email": "casey@example.com",
+      "address": "14 MG Road",
+      "city": "Kochi",
+      "state": "Kerala",
+      "latitude": 9.9312,
+      "longitude": 76.2673,
+      "orders": [
+        {
+          "id": "ORD-1009",
+          "customerId": "C008",
+          "goods": "Sporting goods",
+          "amountInCents": 8995,
+          "status": "Processing"
+        }
+      ]
+    },
+    {
+      "id": "C009",
+      "firstName": "Riley",
+      "lastName": "Clark",
+      "email": "riley@example.com",
+      "address": "8 Hazratganj",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "latitude": 26.8467,
+      "longitude": 80.9462,
+      "orders": [
+        {
+          "id": "ORD-1010",
+          "customerId": "C009",
+          "goods": "Furniture",
+          "amountInCents": 23000,
+          "status": "Delivered"
+        }
+      ]
+    },
+    {
+      "id": "C010",
+      "firstName": "Jamie",
+      "lastName": "Lewis",
+      "email": "jamie@example.com",
+      "address": "5 GS Road",
+      "city": "Guwahati",
+      "state": "Assam",
+      "latitude": 26.1445,
+      "longitude": 91.7362,
+      "orders": [
+        {
+          "id": "ORD-1011",
+          "customerId": "C010",
+          "goods": "Tools",
+          "amountInCents": 5600,
+          "status": "In transit"
+        }
+      ]
+    },
+    {
+      "id": "C011",
+      "firstName": "Avery",
+      "lastName": "Walker",
+      "email": "avery@example.com",
+      "address": "16 CG Road",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "latitude": 23.0225,
+      "longitude": 72.5714,
+      "orders": [
+        {
+          "id": "ORD-1012",
+          "customerId": "C011",
+          "goods": "Garden supplies",
+          "amountInCents": 2850,
+          "status": "Processing"
+        }
+      ]
+    },
+    {
+      "id": "C012",
+      "firstName": "Morgan",
+      "lastName": "Hall",
+      "email": "morgan@example.com",
+      "address": "11 New Market",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "latitude": 23.2599,
+      "longitude": 77.4126,
+      "orders": []
+    },
+    {
+      "id": "C-ce5c6d76-bf8a-4608-a135-da95275b943f",
+      "firstName": "Aswin",
+      "lastName": "Kumar",
+      "email": "aswin@gmail.com",
+      "address": "7-235, Main Road",
+      "city": "Allagadda",
+      "state": "Andhra Pradesh",
+      "latitude": 15.126699,
+      "longitude": 78.508154,
+      "orders": []
+    }
+  ]
+}

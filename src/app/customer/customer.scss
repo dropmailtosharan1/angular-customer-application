@@ -1,0 +1,193 @@
+@use '@angular/material' as mat;
+ 
+:host {
+  display: block;
+}
+ 
+.list-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+ 
+.view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+ 
+.view-controls .selected {
+  background: #e0efff;
+  color: #174e94;
+}
+ 
+.edit-action {
+  @include mat.button-overrides((
+    text-label-text-color: var(--mat-sys-primary),
+    text-state-layer-color: var(--mat-sys-primary)
+  ));
+}
+ 
+.delete-action {
+  @include mat.button-overrides((
+    text-label-text-color: var(--mat-sys-error),
+    text-state-layer-color: var(--mat-sys-error)
+  ));
+}
+ 
+.customer-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+ 
+.customer-card {
+  overflow: hidden;
+}
+ 
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 6px 2px 14px;
+  color: white;
+  background: #0876d9;
+}
+ 
+.customer-card h2 {
+  min-width: 0;
+  margin: 0;
+  padding: 8px 0;
+  font-size: 17px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+ 
+.card-actions {
+  display: flex;
+  flex-shrink: 0;
+}
+ 
+.edit-customer,
+.delete-customer {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  color: inherit;
+}
+ 
+.card-actions svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+ 
+.delete-confirmation {
+  margin-bottom: 24px;
+}
+ 
+.delete-confirmation h2 {
+  margin-top: 0;
+}
+ 
+.customer-card mat-card-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+}
+ 
+.customer-card p {
+  margin: 0 0 6px;
+}
+ 
+a {
+  color: #1763a5;
+}
+ 
+.customer-map {
+  display: block;
+  width: 100%;
+  max-width: 840px;
+  border: 1px solid #dfe5ec;
+  border-radius: 8px;
+  background: #eaf5ff;
+}
+ 
+.map-land {
+  fill: #e6ecdc;
+  stroke: #8d9f88;
+  stroke-width: 2;
+}
+ 
+.customer-map a circle {
+  fill: #0876d9;
+  stroke: white;
+  stroke-width: 2;
+}
+ 
+.customer-map a:focus circle,
+.customer-map a:hover circle {
+  fill: #174e94;
+  stroke: #172332;
+  stroke-width: 4;
+}
+ 
+.customer-map text {
+  fill: white;
+  font-size: 14px;
+  pointer-events: none;
+}
+ 
+.map-locations {
+  padding-left: 24px;
+  line-height: 1.8;
+}
+ 
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e0efff;
+  color: #174e94;
+  font-size: 13px;
+  font-weight: 600;
+}
+ 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+ 
+.empty-message {
+  padding: 24px;
+  text-align: center;
+}
+ 
+.table-container .mat-mdc-cell,
+.table-container .mat-mdc-header-cell {
+  padding-inline: 10px;
+}
+ 
+.table-container .mat-column-address {
+  max-width: 200px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+ 
+mat-paginator {
+  margin-bottom: 24px;
+}
